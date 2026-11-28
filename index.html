@@ -1,301 +1,208 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OG Burger Gallery</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #0f1016;
-      --card-bg: #1a1c24;
-      --accent-yellow: #f59e0b;
-      --accent-red: #ef4444;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-    }
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      padding-bottom: 80px;
-      min-height: 100vh;
-    }
-    header {
-      text-align: center;
-      padding: 40px 20px 20px 20px;
-    }
-    header h1 {
-      color: var(--accent-yellow);
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 25px;
-    }
-    .gallery-item {
-      background-color: var(--card-bg);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-    .gallery-item img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-    .gallery-item h3 {
-      padding: 18px;
-      font-size: 1.15rem;
-      text-align: center;
-      font-weight: 500;
-    }
-    .admin-fab {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background-color: var(--accent-yellow);
-      color: #000;
-      border: none;
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      font-size: 24px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-    }
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 20px;
-    }
-    .modal-content {
-      background-color: var(--card-bg);
-      padding: 30px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-    }
-    .modal-content h2 {
-      color: var(--accent-yellow);
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      color: var(--text-muted);
-    }
-    .form-group input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #374151;
-      background-color: #111827;
-      color: white;
-      font-size: 1rem;
-    }
-    .modal-buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .btn-submit {
-      background-color: var(--accent-yellow);
-      color: #000;
-      font-weight: 600;
-      border: none;
-      padding: 12px;
-      flex: 1;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .btn-close {
-      background-color: #374151;
-      color: white;
-      border: none;
-      padding: 12px;
-      flex: 1;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG Burger Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1016; --card: #1a1c24; --yellow: #f59e0b; --red: #ef4444;
+  --text: #f3f4f6; --muted: #9ca3af; --line: #374151;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; }
+header { text-align: center; padding: 40px 20px 10px; }
+header h1 { color: var(--yellow); font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+.msg { text-align: center; color: var(--muted); grid-column: 1 / -1; }
+.item { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.4); position: relative; }
+.item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.info { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px; }
+.info h3 { font-size: 1.1rem; font-weight: 500; }
+.price { color: var(--yellow); font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.del { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .85rem; }
+.fab { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--yellow); color: #000; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 1000; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+.modal { background: var(--card); padding: 30px; border-radius: 16px; width: 100%; max-width: 420px; }
+.modal h2 { color: var(--yellow); font-size: 1.3rem; margin-bottom: 20px; text-align: center; }
+.field { margin-bottom: 15px; }
+.field label { display: block; font-size: .9rem; margin-bottom: 6px; color: var(--muted); }
+.field input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: #111827; color: #fff; font-size: 1rem; }
+.field input:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.row { display: flex; gap: 10px; margin-top: 20px; }
+.row button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.ok { background: var(--yellow); color: #000; }
+.no { background: var(--line); color: #fff; }
+.err { color: var(--red); font-size: .9rem; margin-top: 10px; min-height: 1.2em; text-align: center; }
+.hidden { display: none; }
+</style>
 </head>
 <body>
+<header><h1>OG Burger Gallery</h1></header>
+<div class="container"><div id="grid" class="grid"><p class="msg">Cargando menú...</p></div></div>
 
-  <header>
-     <h1>OG Burger Gallery</h1>
-  </header>
+<button class="fab" id="fab" title="Administrar" aria-label="Administrar">＋</button>
 
-  <div class="container">
-    <div id="galleryContainer" class="gallery-grid">
-      <p style="text-align: center; color: var(--text-muted); grid-column: 1/-1;">Cargando menú...</p>
-    </div>
-  </div>
+<div id="overlay" class="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Iniciar sesión</h2>
 
-  <button class="admin-fab" onclick="pedirPassword()" title="Administrar">＋</button>
-
-  <div id="adminModal" class="modal-overlay">
-    <div class="modal-content">
-      <h2>Panel de Administración</h2>
-      
-      <div id="uploadFormSection" class="hidden">
-        <div class="form-group">
-          <label>Nombre del Platillo</label>
-          <input type="text" id="photoTitle" placeholder="Ej. Hamburguesa Clásica">
-        </div>
-        <div class="form-group">
-          <label>Seleccionar Imagen</label>
-          <input type="file" id="photoFile" accept="image/*">
-        </div>
-        <div class="modal-buttons">
-          <button class="btn-close" onclick="closeAdminModal()">Cancelar</button>
-          <button class="btn-submit" id="uploadBtn" onclick="handleUpload()">Subir a la Nube</button>
-        </div>
+    <div id="loginBox">
+      <div class="field"><label for="email">Correo</label><input type="email" id="email" autocomplete="username"></div>
+      <div class="field"><label for="pass">Contraseña</label><input type="password" id="pass" autocomplete="current-password"></div>
+      <div class="row">
+        <button class="no" id="cancelLogin">Cancelar</button>
+        <button class="ok" id="loginBtn">Entrar</button>
       </div>
-
     </div>
+
+    <div id="uploadBox" class="hidden">
+      <div class="field"><label for="title">Nombre del platillo</label><input type="text" id="title" placeholder="Ej. Hamburguesa clásica"></div>
+      <div class="field"><label for="price">Precio</label><input type="text" id="price" inputmode="decimal" placeholder="Ej. 12.99"></div>
+      <div class="field"><label for="file">Foto</label><input type="file" id="file" accept="image/*"></div>
+      <div class="row">
+        <button class="no" id="closeBtn">Cerrar</button>
+        <button class="ok" id="uploadBtn">Subir platillo</button>
+      </div>
+      <div class="row"><button class="no" id="logoutBtn">Cerrar sesión</button></div>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
   </div>
+</div>
 
-  <!-- SDKs de Firebase -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCCJ8p6ilUahYV6f4DWQUFJY01UXFZWK4",
+  authDomain: "ohg-burger-db.firebaseapp.com",
+  databaseURL: "https://ohg-burger-db-default-rtdb.firebaseio.com",
+  projectId: "ohg-burger-db",
+  storageBucket: "ohg-burger-db.firebasestorage.app",
+  messagingSenderId: "1049128717641",
+  appId: "1:1049128717641:web:b31aafda03ff1a4dca9e98"
+});
+const auth = firebase.auth(), db = firebase.firestore(), storage = firebase.storage();
+const $ = (id) => document.getElementById(id);
+let admin = false;
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyCCJ8p6ilUahYV6f4DWQUFJY01UXFZWK4",
-      authDomain: "ohg-burger-db.firebaseapp.com",
-      databaseURL: "https://ohg-burger-db-default-rtdb.firebaseio.com",
-      projectId: "ohg-burger-db",
-      storageBucket: "ohg-burger-db.firebasestorage.app",
-      messagingSenderId: "1049128717641",
-      appId: "1:1049128717641:web:b31aafda03ff1a4dca9e98"
+/* ---------- Galería ---------- */
+function render(snap) {
+  const grid = $('grid');
+  grid.textContent = '';
+  if (snap.empty) {
+    grid.innerHTML = '<p class="msg">No hay platillos todavía.</p>';
+    return;
+  }
+  snap.forEach((d) => {
+    const p = d.data();
+    const item = document.createElement('div');
+    item.className = 'item';
+
+    const img = document.createElement('img');
+    img.src = p.img; img.alt = p.title; img.loading = 'lazy';
+
+    const info = document.createElement('div');
+    info.className = 'info';
+    const h = document.createElement('h3'); h.textContent = p.title;
+    info.appendChild(h);
+    if (p.price) {
+      const pr = document.createElement('span');
+      pr.className = 'price';
+      pr.textContent = /^[\d.,]+$/.test(p.price) ? '$' + p.price : p.price;
+      info.appendChild(pr);
+    }
+    item.append(img, info);
+
+    if (admin) {
+      const del = document.createElement('button');
+      del.className = 'del'; del.textContent = 'Borrar';
+      del.onclick = () => borrar(d.id, p);
+      item.appendChild(del);
+    }
+    grid.appendChild(item);
+  });
+}
+
+let lastSnap = null;
+db.collection('photos').orderBy('createdAt', 'desc').onSnapshot(
+  (s) => { lastSnap = s; render(s); },
+  (e) => { console.error(e); $('grid').innerHTML = '<p class="msg">No se pudo cargar el menú. Intenta de nuevo.</p>'; }
+);
+
+async function borrar(id, p) {
+  if (!confirm('¿Borrar "' + p.title + '"?')) return;
+  try {
+    await db.collection('photos').doc(id).delete();
+    try { await storage.refFromURL(p.img).delete(); } catch (_) {}
+  } catch (e) { alert('No se pudo borrar: ' + e.code); }
+}
+
+/* ---------- Sesión ---------- */
+function showModal(open) { $('overlay').style.display = open ? 'flex' : 'none'; $('err').textContent = ''; }
+
+auth.onAuthStateChanged((user) => {
+  admin = !!user;
+  $('loginBox').classList.toggle('hidden', admin);
+  $('uploadBox').classList.toggle('hidden', !admin);
+  $('modalTitle').textContent = admin ? 'Agregar platillo' : 'Iniciar sesión';
+  if (lastSnap) render(lastSnap);
+});
+
+$('fab').onclick = () => showModal(true);
+$('cancelLogin').onclick = $('closeBtn').onclick = () => showModal(false);
+$('logoutBtn').onclick = () => { auth.signOut(); showModal(false); };
+
+$('loginBtn').onclick = async () => {
+  $('err').textContent = '';
+  try {
+    await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value);
+    $('pass').value = '';
+  } catch (e) { $('err').textContent = 'Correo o contraseña incorrectos.'; }
+};
+
+/* ---------- Subir ---------- */
+// Reduce la foto a máx. 1200 px para que cargue rápido
+function reducir(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob((b) => b ? ok(b) : fail(new Error('No se pudo procesar la imagen')), 'image/jpeg', 0.82);
     };
+    img.onerror = () => fail(new Error('Archivo de imagen no válido'));
+    img.src = URL.createObjectURL(file);
+  });
+}
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-    const storage = firebase.storage();
-
-    const ADMIN_PASSWORD = "ohgburger2026";
-
-    function pedirPassword() {
-      const pass = prompt("Ingresa la contraseña de administrador:");
-      if (pass === ADMIN_PASSWORD) {
-        document.getElementById('adminModal').style.display = 'flex';
-        document.getElementById('uploadFormSection').classList.remove('hidden');
-      } else if (pass !== null) {
-        alert("Contraseña incorrecta.");
-      }
-    }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').style.display = 'none';
-      document.getElementById('uploadFormSection').classList.add('hidden');
-      document.getElementById('photoTitle').value = '';
-      document.getElementById('photoFile').value = '';
-    }
-
-    function renderGallery() {
-      const container = document.getElementById('galleryContainer');
-      if (!container) return;
-
-      db.collection('photos').orderBy('createdAt', 'desc').onSnapshot((snapshot) => {
-        container.innerHTML = '';
-        if (snapshot.empty) {
-          container.innerHTML = '<p style="text-align: center; color: var(--text-muted); grid-column: 1/-1;">No hay fotos registradas todavía.</p>';
-          return;
-        }
-        snapshot.forEach((doc) => {
-          const photo = doc.data();
-          const item = document.createElement('div');
-          item.className = 'gallery-item';
-          item.innerHTML = `
-            <img src="${photo.img}" alt="${photo.title}">
-            <h3>${photo.title}</h3>
-          `;
-          container.appendChild(item);
-        });
-      }, (error) => {
-        console.error("Error al obtener imágenes: ", error);
-      });
-    }
-
-    async function handleUpload() {
-      const titleInput = document.getElementById('photoTitle');
-      const fileInput = document.getElementById('photoFile');
-      
-      const title = titleInput.value.trim();
-      const file = fileInput.files[0];
-
-      if (!title || !file) {
-        alert("Por favor escribe un nombre y selecciona una imagen.");
-        return;
-      }
-
-      const btn = document.getElementById('uploadBtn');
-      btn.innerText = "Subiendo...";
-      btn.disabled = true;
-
-      try {
-        // 1. Subir a Firebase Storage
-        const storageRef = storage.ref(`gallery_photos/${Date.now()}_${file.name}`);
-        const uploadTask = await storageRef.put(file);
-        const imageUrl = await uploadTask.ref.getDownloadURL();
-
-        // 2. Guardar en Firestore
-        await db.collection('photos').add({
-          title: title,
-          img: imageUrl,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        alert("¡Platillo subido con éxito!");
-        closeAdminModal();
-      } catch (error) {
-        console.error("Error al subir:", error);
-        alert("Fallo al subir: " + error.code + " - " + error.message);
-      } finally {
-        btn.innerText = "Subir a la Nube";
-        btn.disabled = false;
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderGallery();
-    });
-  </script>
+$('uploadBtn').onclick = async () => {
+  const title = $('title').value.trim(), price = $('price').value.trim(), file = $('file').files[0];
+  if (!title || !file) { $('err').textContent = 'Escribe el nombre y elige una foto.'; return; }
+  const btn = $('uploadBtn');
+  btn.textContent = 'Subiendo...'; btn.disabled = true; $('err').textContent = '';
+  try {
+    const blob = await reducir(file);
+    const ref = storage.ref('gallery_photos/' + Date.now() + '.jpg');
+    await ref.put(blob, { contentType: 'image/jpeg' });
+    const img = await ref.getDownloadURL();
+    await db.collection('photos').add({ title, price, img, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    $('title').value = $('price').value = $('file').value = '';
+    showModal(false);
+  } catch (e) {
+    console.error(e);
+    $('err').textContent = 'No se pudo subir: ' + (e.code || e.message);
+  } finally {
+    btn.textContent = 'Subir platillo'; btn.disabled = false;
+  }
+};
+</script>
 </body>
 </html>
