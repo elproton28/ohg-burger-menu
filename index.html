@@ -163,7 +163,7 @@ $('loginBtn').onclick = async () => {
   try {
     await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value);
     $('pass').value = '';
-  } catch (e) { $('err').textContent = 'Correo o contraseña incorrectos.'; }
+  } catch (e) { $('err').textContent = 'Error: ' + e.code; }
 };
 
 /* ---------- Subir ---------- */
