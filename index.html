@@ -11,26 +11,40 @@
   --text: #f3f4f6; --muted: #9ca3af; --line: #374151;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; position: relative; }
+/* Logo de fondo */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: url('logo.png') center 55% / min(900px, 92vw) auto no-repeat; opacity: .14;
+}
+header, .container { position: relative; z-index: 1; }
 header { text-align: center; padding: 40px 20px 10px; }
-header h1 { color: var(--yellow); font-size: 2.2rem; font-weight: 700; letter-spacing: 1px; }
+header h1 { color: var(--yellow); font-size: 2.4rem; font-weight: 700; letter-spacing: 1px; }
+.info { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; font-size: .98rem; }
+.info a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--muted); }
+.info a:hover, .info a:focus-visible { color: var(--yellow); border-color: var(--yellow); }
 .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
 .msg { text-align: center; color: var(--muted); grid-column: 1 / -1; }
-.item { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.4); position: relative; }
+.item { background: rgba(26,28,36,.94); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.4); position: relative; }
 .item img { width: 100%; height: 220px; object-fit: cover; display: block; }
-.info { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px; }
-.info h3 { font-size: 1.1rem; font-weight: 500; }
+.body { padding: 16px 18px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.top h3 { font-size: 1.1rem; font-weight: 500; }
 .price { color: var(--yellow); font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
-.del { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .85rem; }
+.desc { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.tools button { border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .85rem; color: #fff; }
+.edit { background: #2563eb; } .del { background: var(--red); }
 .fab { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--yellow); color: #000; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 1000; }
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; overflow-y: auto; }
 .modal { background: var(--card); padding: 30px; border-radius: 16px; width: 100%; max-width: 420px; }
 .modal h2 { color: var(--yellow); font-size: 1.3rem; margin-bottom: 20px; text-align: center; }
 .field { margin-bottom: 15px; }
 .field label { display: block; font-size: .9rem; margin-bottom: 6px; color: var(--muted); }
-.field input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: #111827; color: #fff; font-size: 1rem; }
-.field input:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.field input, .field textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: #111827; color: #fff; font-size: 1rem; }
+.field textarea { resize: vertical; min-height: 80px; }
+.field input:focus-visible, .field textarea:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .row { display: flex; gap: 10px; margin-top: 20px; }
 .row button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
 .ok { background: var(--yellow); color: #000; }
@@ -40,7 +54,13 @@ header h1 { color: var(--yellow); font-size: 2.2rem; font-weight: 700; letter-sp
 </style>
 </head>
 <body>
-<header><h1>Oh G Burger</h1></header>
+<header>
+  <h1>Oh G Burger</h1>
+  <div class="info">
+    <a href="https://maps.google.com/?q=2062+Mountain+Blvd,+Oakland,+CA+94611" target="_blank" rel="noopener">📍 2062 Mountain Blvd, Oakland, CA 94611</a>
+    <a href="tel:+15103392082">📞 (510) 339-2082</a>
+  </div>
+</header>
 <div class="container"><div id="grid" class="grid"><p class="msg">Cargando menú...</p></div></div>
 
 <button class="fab" id="fab" title="Administrar" aria-label="Administrar">＋</button>
@@ -61,7 +81,8 @@ header h1 { color: var(--yellow); font-size: 2.2rem; font-weight: 700; letter-sp
     <div id="uploadBox" class="hidden">
       <div class="field"><label for="title">Nombre del platillo</label><input type="text" id="title" placeholder="Ej. Hamburguesa clásica"></div>
       <div class="field"><label for="price">Precio</label><input type="text" id="price" inputmode="decimal" placeholder="Ej. 12.99"></div>
-      <div class="field"><label for="file">Foto</label><input type="file" id="file" accept="image/*"></div>
+      <div class="field"><label for="desc">Descripción (opcional)</label><textarea id="desc" placeholder="Ej. Carne de res, queso americano, lechuga, tomate y salsa Oh G"></textarea></div>
+      <div class="field"><label for="file" id="fileLabel">Foto</label><input type="file" id="file" accept="image/*"></div>
       <div class="row">
         <button class="no" id="closeBtn">Cerrar</button>
         <button class="ok" id="uploadBtn">Subir platillo</button>
@@ -78,8 +99,9 @@ header h1 { color: var(--yellow); font-size: 2.2rem; font-weight: 700; letter-sp
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <script>
+/* ====== PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE (la misma de tu index.html actual) ====== */
 firebase.initializeApp({
-  apiKey: "AIzaSyCCJ8p6iLUahYV6f4DwQUFjY01UrXFZWk4",
+  apiKey: "PEGA_AQUI_TU_APIKEY",
   authDomain: "ohg-burger-db.firebaseapp.com",
   databaseURL: "https://ohg-burger-db-default-rtdb.firebaseio.com",
   projectId: "ohg-burger-db",
@@ -87,18 +109,16 @@ firebase.initializeApp({
   messagingSenderId: "1049128717641",
   appId: "1:1049128717641:web:b31aafda03ff1a4dca9e98"
 });
+/* ====== FIN DE LA CONFIGURACIÓN ====== */
 const auth = firebase.auth(), db = firebase.firestore(), storage = firebase.storage();
 const $ = (id) => document.getElementById(id);
-let admin = false;
+let admin = false, editing = null, lastSnap = null;
 
 /* ---------- Galería ---------- */
 function render(snap) {
   const grid = $('grid');
   grid.textContent = '';
-  if (snap.empty) {
-    grid.innerHTML = '<p class="msg">No hay platillos todavía.</p>';
-    return;
-  }
+  if (snap.empty) { grid.innerHTML = '<p class="msg">No hay platillos todavía.</p>'; return; }
   snap.forEach((d) => {
     const p = d.data();
     const item = document.createElement('div');
@@ -107,29 +127,42 @@ function render(snap) {
     const img = document.createElement('img');
     img.src = p.img; img.alt = p.title; img.loading = 'lazy';
 
-    const info = document.createElement('div');
-    info.className = 'info';
+    const body = document.createElement('div');
+    body.className = 'body';
+    const top = document.createElement('div');
+    top.className = 'top';
     const h = document.createElement('h3'); h.textContent = p.title;
-    info.appendChild(h);
+    top.appendChild(h);
     if (p.price) {
       const pr = document.createElement('span');
       pr.className = 'price';
       pr.textContent = /^[\d.,]+$/.test(p.price) ? '$' + p.price : p.price;
-      info.appendChild(pr);
+      top.appendChild(pr);
     }
-    item.append(img, info);
+    body.appendChild(top);
+    if (p.desc) {
+      const ds = document.createElement('p');
+      ds.className = 'desc'; ds.textContent = p.desc;
+      body.appendChild(ds);
+    }
+    item.append(img, body);
 
     if (admin) {
+      const tools = document.createElement('div');
+      tools.className = 'tools';
+      const ed = document.createElement('button');
+      ed.className = 'edit'; ed.textContent = 'Editar';
+      ed.onclick = () => abrirEditar(d.id, p);
       const del = document.createElement('button');
       del.className = 'del'; del.textContent = 'Borrar';
       del.onclick = () => borrar(d.id, p);
-      item.appendChild(del);
+      tools.append(ed, del);
+      item.appendChild(tools);
     }
     grid.appendChild(item);
   });
 }
 
-let lastSnap = null;
 db.collection('photos').orderBy('createdAt', 'desc').onSnapshot(
   (s) => { lastSnap = s; render(s); },
   (e) => { console.error(e); $('grid').innerHTML = '<p class="msg">No se pudo cargar el menú. Intenta de nuevo.</p>'; }
@@ -143,14 +176,34 @@ async function borrar(id, p) {
   } catch (e) { alert('No se pudo borrar: ' + e.code); }
 }
 
-/* ---------- Sesión ---------- */
-function showModal(open) { $('overlay').style.display = open ? 'flex' : 'none'; $('err').textContent = ''; }
+/* ---------- Sesión y ventana ---------- */
+function limpiar() {
+  editing = null;
+  $('title').value = $('price').value = $('desc').value = $('file').value = '';
+  $('modalTitle').textContent = 'Agregar platillo';
+  $('uploadBtn').textContent = 'Subir platillo';
+  $('fileLabel').textContent = 'Foto';
+}
+function showModal(open) { $('overlay').style.display = open ? 'flex' : 'none'; $('err').textContent = ''; if (!open) limpiar(); }
+
+function abrirEditar(id, p) {
+  editing = { id, img: p.img };
+  $('title').value = p.title || '';
+  $('price').value = p.price || '';
+  $('desc').value = p.desc || '';
+  $('file').value = '';
+  $('modalTitle').textContent = 'Editar platillo';
+  $('uploadBtn').textContent = 'Guardar cambios';
+  $('fileLabel').textContent = 'Foto nueva (opcional)';
+  $('err').textContent = '';
+  $('overlay').style.display = 'flex';
+}
 
 auth.onAuthStateChanged((user) => {
   admin = !!user;
   $('loginBox').classList.toggle('hidden', admin);
   $('uploadBox').classList.toggle('hidden', !admin);
-  $('modalTitle').textContent = admin ? 'Agregar platillo' : 'Iniciar sesión';
+  $('modalTitle').textContent = admin ? (editing ? 'Editar platillo' : 'Agregar platillo') : 'Iniciar sesión';
   if (lastSnap) render(lastSnap);
 });
 
@@ -163,10 +216,10 @@ $('loginBtn').onclick = async () => {
   try {
     await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value);
     $('pass').value = '';
-  } catch (e) { $('err').textContent = 'Error: ' + e.code; }
+  } catch (e) { $('err').textContent = 'Correo o contraseña incorrectos.'; }
 };
 
-/* ---------- Subir ---------- */
+/* ---------- Subir / Guardar ---------- */
 // Reduce la foto a máx. 1200 px para que cargue rápido
 function reducir(file) {
   return new Promise((ok, fail) => {
@@ -182,25 +235,35 @@ function reducir(file) {
     img.src = URL.createObjectURL(file);
   });
 }
+async function subirFoto(file) {
+  const blob = await reducir(file);
+  const ref = storage.ref('gallery_photos/' + Date.now() + '.jpg');
+  await ref.put(blob, { contentType: 'image/jpeg' });
+  return ref.getDownloadURL();
+}
 
 $('uploadBtn').onclick = async () => {
-  const title = $('title').value.trim(), price = $('price').value.trim(), file = $('file').files[0];
-  if (!title || !file) { $('err').textContent = 'Escribe el nombre y elige una foto.'; return; }
-  const btn = $('uploadBtn');
-  btn.textContent = 'Subiendo...'; btn.disabled = true; $('err').textContent = '';
+  const title = $('title').value.trim(), price = $('price').value.trim(), desc = $('desc').value.trim();
+  const file = $('file').files[0];
+  if (!title || (!file && !editing)) { $('err').textContent = 'Escribe el nombre y elige una foto.'; return; }
+  const btn = $('uploadBtn'), texto = btn.textContent;
+  btn.textContent = 'Guardando...'; btn.disabled = true; $('err').textContent = '';
   try {
-    const blob = await reducir(file);
-    const ref = storage.ref('gallery_photos/' + Date.now() + '.jpg');
-    await ref.put(blob, { contentType: 'image/jpeg' });
-    const img = await ref.getDownloadURL();
-    await db.collection('photos').add({ title, price, img, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-    $('title').value = $('price').value = $('file').value = '';
+    if (editing) {
+      const data = { title, price, desc };
+      if (file) data.img = await subirFoto(file);
+      await db.collection('photos').doc(editing.id).update(data);
+      if (file) { try { await storage.refFromURL(editing.img).delete(); } catch (_) {} }
+    } else {
+      const img = await subirFoto(file);
+      await db.collection('photos').add({ title, price, desc, img, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }
     showModal(false);
   } catch (e) {
     console.error(e);
-    $('err').textContent = 'No se pudo subir: ' + (e.code || e.message);
+    $('err').textContent = 'No se pudo guardar: ' + (e.code || e.message);
   } finally {
-    btn.textContent = 'Subir platillo'; btn.disabled = false;
+    btn.textContent = texto; btn.disabled = false;
   }
 };
 </script>
