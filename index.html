@@ -1,69 +1,182 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oh G Burger</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Oh G Burger - Oakland, CA</title>
+<meta name="description" content="Oh G Burger in Oakland, CA. See our menu, give us a call, or stop by 2062 Mountain Blvd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f1016; --card: #1a1c24; --yellow: #f59e0b; --red: #ef4444;
-  --text: #f3f4f6; --muted: #9ca3af; --line: #374151;
+  --char: #1d1511; --char-2: #271c16; --char-3: #33261d;
+  --mustard: #f2b01e; --ketchup: #e0452b; --paper: #f7ecd8; --muted: #b9a68c; --line: #4a3a2d;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 90px; position: relative; }
-/* Logo de fondo */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: url('logo.png') center 55% / min(900px, 92vw) auto no-repeat; opacity: .14;
-}
-header, .container { position: relative; z-index: 1; }
-header { text-align: center; padding: 40px 20px 10px; }
-header h1 { color: var(--yellow); font-size: 2.4rem; font-weight: 700; letter-spacing: 1px; }
-.info { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; font-size: .98rem; }
-.info a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--muted); }
-.info a:hover, .info a:focus-visible { color: var(--yellow); border-color: var(--yellow); }
-.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
-.msg { text-align: center; color: var(--muted); grid-column: 1 / -1; }
-.item { background: rgba(26,28,36,.94); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.4); position: relative; }
-.item img { width: 100%; height: 220px; object-fit: cover; display: block; }
-.body { padding: 16px 18px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--char); color: var(--paper); line-height: 1.5; }
+h1, h2 { font-family: 'Bowlby One', 'Impact', sans-serif; font-weight: 400; line-height: 1.05; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+.hidden { display: none !important; }
+
+/* Barra superior */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(29,21,17,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-family: 'Bowlby One', sans-serif; color: var(--mustard); text-decoration: none; font-size: 1.15rem; white-space: nowrap; }
+.links { display: flex; gap: 22px; align-items: center; font-weight: 500; }
+.links a { text-decoration: none; }
+.links a:hover { color: var(--mustard); }
+.call { background: var(--mustard); color: var(--char); padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+.links a.call:hover { color: var(--char); background: #ffc23a; }
+@media (max-width: 560px) { .links a.plain { display: none; } }
+
+/* Portada */
+.hero { position: relative; overflow: hidden; min-height: 78vh; display: flex; align-items: center; padding: 70px 20px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url('logo.png') center / min(820px, 120vw) auto no-repeat; opacity: .2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(29,21,17,0) 20%, var(--char) 92%); }
+.hero-in { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+.hero h1 { font-size: clamp(3rem, 11vw, 7.5rem); color: var(--mustard); text-shadow: 4px 4px 0 var(--ketchup); }
+.hero p { margin-top: 22px; max-width: 34ch; font-size: clamp(1.1rem, 2.6vw, 1.4rem); }
+.btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--mustard); }
+.btn.main { background: var(--mustard); color: var(--char); }
+.btn.main:hover { background: #ffc23a; }
+.btn.alt { color: var(--mustard); }
+.btn.alt:hover { background: var(--mustard); color: var(--char); }
+
+/* Secciones */
+section { padding: 70px 20px; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.sec-head { margin-bottom: 34px; }
+.sec-head h2 { font-size: clamp(2rem, 5vw, 3rem); color: var(--mustard); }
+.sec-head p { margin-top: 10px; color: var(--muted); max-width: 52ch; }
+
+/* Menú */
+#menu { background: var(--char-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 26px; }
+.msg { text-align: center; color: var(--muted); grid-column: 1 / -1; padding: 20px 0; }
+.item { background: var(--char-3); border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); }
+.item img { width: 100%; height: 230px; object-fit: cover; display: block; }
+.body { padding: 16px 18px 20px; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.top h3 { font-size: 1.1rem; font-weight: 500; }
-.price { color: var(--yellow); font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
-.desc { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.top h3 { font-size: 1.15rem; font-weight: 700; }
+.price { background: var(--ketchup); color: #fff; font-weight: 700; padding: 2px 10px; border-radius: 8px; white-space: nowrap; }
+.desc { margin-top: 8px; color: var(--muted); font-size: .95rem; }
 .tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
-.tools button { border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: .85rem; color: #fff; }
-.edit { background: #2563eb; } .del { background: var(--red); }
-.fab { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--yellow); color: #000; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 1000; }
+.tools button { border: none; border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: .85rem; font-weight: 700; color: #fff; }
+.edit { background: #2563eb; } .del { background: #b91c1c; }
+
+/* Pedir */
+#pedir { background: var(--ketchup); color: #fff; text-align: center; }
+#pedir h2 { font-size: clamp(2rem, 5vw, 3rem); }
+#pedir p { margin: 12px auto 26px; max-width: 40ch; }
+#pedir .btn { background: var(--char); border-color: var(--char); color: var(--paper); }
+#pedir .btn:hover { background: #000; }
+
+/* Visítanos */
+.visit { display: grid; grid-template-columns: 1fr 1.3fr; gap: 34px; align-items: start; }
+@media (max-width: 800px) { .visit { grid-template-columns: 1fr; } }
+.visit h3 { font-family: 'Bowlby One', sans-serif; font-weight: 400; color: var(--mustard); font-size: 1.2rem; margin: 0 0 6px; }
+.visit .block { margin-bottom: 26px; }
+.visit .block a { text-decoration: none; border-bottom: 1px dashed var(--muted); }
+.visit .block a:hover { color: var(--mustard); border-color: var(--mustard); }
+.hours { list-style: none; max-width: 340px; }
+.hours li { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.map { width: 100%; height: 360px; border: 0; border-radius: 18px; filter: grayscale(.25) contrast(1.05); }
+
+footer { text-align: center; padding: 28px 20px 110px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+/* Administración */
+.fab { position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; border-radius: 50%; border: none; background: var(--mustard); color: #000; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 1000; }
 .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; overflow-y: auto; }
-.modal { background: var(--card); padding: 30px; border-radius: 16px; width: 100%; max-width: 420px; }
-.modal h2 { color: var(--yellow); font-size: 1.3rem; margin-bottom: 20px; text-align: center; }
+.modal { background: var(--char-2); padding: 30px; border-radius: 16px; width: 100%; max-width: 420px; border: 1px solid var(--line); }
+.modal h2 { color: var(--mustard); font-size: 1.4rem; margin-bottom: 20px; text-align: center; }
 .field { margin-bottom: 15px; }
 .field label { display: block; font-size: .9rem; margin-bottom: 6px; color: var(--muted); }
-.field input, .field textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: #111827; color: #fff; font-size: 1rem; }
+.field input, .field textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--char); color: #fff; font-size: 1rem; font-family: inherit; }
 .field textarea { resize: vertical; min-height: 80px; }
-.field input:focus-visible, .field textarea:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .row { display: flex; gap: 10px; margin-top: 20px; }
-.row button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
-.ok { background: var(--yellow); color: #000; }
+.row button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-family: inherit; }
+.ok { background: var(--mustard); color: #000; }
 .no { background: var(--line); color: #fff; }
-.err { color: var(--red); font-size: .9rem; margin-top: 10px; min-height: 1.2em; text-align: center; }
-.hidden { display: none; }
+.err { color: #ff8a73; font-size: .9rem; margin-top: 10px; min-height: 1.2em; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Oh G Burger</h1>
-  <div class="info">
-    <a href="https://maps.google.com/?q=2062+Mountain+Blvd,+Oakland,+CA+94611" target="_blank" rel="noopener">📍 2062 Mountain Blvd, Oakland, CA 94611</a>
-    <a href="tel:+15103392082">📞 (510) 339-2082</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#inicio">Oh G Burger</a>
+    <div class="links">
+      <a class="plain" href="#menu">Menu</a>
+      <a class="plain" href="#pedir" id="navPedir">Order</a>
+      <a class="plain" href="#visitanos">Location</a>
+      <a class="call" href="tel:+15103392082">Call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-in">
+    <h1>Oh G Burger</h1>
+    <p>Made-to-order burgers in Oakland. Check out the menu and come grab yours.</p>
+    <div class="btns">
+      <a class="btn main" href="#menu">View menu</a>
+      <a class="btn alt hidden" id="heroPedir" href="#pedir">Order online</a>
+      <a class="btn alt" href="#visitanos">Get directions</a>
+    </div>
   </div>
 </header>
-<div class="container"><div id="grid" class="grid"><p class="msg">Cargando menú...</p></div></div>
 
-<button class="fab" id="fab" title="Administrar" aria-label="Administrar">＋</button>
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our menu</h2>
+      <p>Everything we serve, with prices.</p>
+    </div>
+    <div id="grid" class="grid"><p class="msg">Loading menu...</p></div>
+  </div>
+</section>
+
+<section id="pedir" class="hidden">
+  <div class="wrap">
+    <h2>Order from home</h2>
+    <p>Place your order online for pickup or delivery.</p>
+    <a class="btn" id="pedirBtn" href="#" target="_blank" rel="noopener">Order online</a>
+  </div>
+</section>
+
+<section id="visitanos">
+  <div class="wrap">
+    <div class="sec-head"><h2>Visit us</h2></div>
+    <div class="visit">
+      <div>
+        <div class="block">
+          <h3>Address</h3>
+          <a href="https://maps.google.com/?q=2062+Mountain+Blvd,+Oakland,+CA+94611" target="_blank" rel="noopener">2062 Mountain Blvd<br>Oakland, CA 94611</a>
+        </div>
+        <div class="block">
+          <h3>Phone</h3>
+          <a href="tel:+15103392082">(510) 339-2082</a>
+        </div>
+        <div class="block hidden" id="hoursBlock">
+          <h3>Hours</h3>
+          <ul class="hours" id="hoursList"></ul>
+        </div>
+      </div>
+      <iframe class="map" title="Map to Oh G Burger" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=2062+Mountain+Blvd,+Oakland,+CA+94611&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>Oh G Burger · 2062 Mountain Blvd, Oakland, CA</footer>
+
+<button class="fab" id="fab" title="Admin" aria-label="Admin">＋</button>
 
 <div id="overlay" class="overlay">
   <div class="modal">
@@ -99,7 +212,43 @@ header h1 { color: var(--yellow); font-size: 2.4rem; font-weight: 700; letter-sp
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <script>
-/* ====== PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE (la misma de tu index.html actual) ====== */
+/* ====== BUSINESS INFO: edit only this part ====== */
+const SITE = {
+  // Online ordering link (Uber Eats, DoorDash, etc.). If empty, the "Order" section is hidden.
+  orderUrl: 'https://toast.app/r/oh-g-burger-oakland-mountain-2062-mountain-boulevard/order/r-dc50248a-bb79-4306-b13f-72c91f206cdf',
+  // Opening hours. If empty, they are hidden. Example:
+  // hours: [['Monday - Saturday', '11:00 AM - 9:00 PM'], ['Sunday', '11:00 AM - 8:00 PM']]
+  hours: [
+    ['Monday - Thursday', '11:30 AM - 8:00 PM'],
+    ['Friday - Saturday', '11:30 AM - 9:00 PM'],
+    ['Sunday', '11:00 AM - 8:00 PM']
+  ]
+};
+/* ====== END BUSINESS INFO ====== */
+
+if (SITE.orderUrl) {
+  document.getElementById('pedir').classList.remove('hidden');
+  document.getElementById('pedirBtn').href = SITE.orderUrl;
+  document.getElementById('heroPedir').classList.remove('hidden');
+  document.getElementById('heroPedir').href = SITE.orderUrl;
+  document.getElementById('heroPedir').target = '_blank';
+  document.getElementById('heroPedir').rel = 'noopener';
+  document.getElementById('navPedir').href = '#pedir';
+} else {
+  document.getElementById('navPedir').classList.add('hidden');
+}
+if (SITE.hours.length) {
+  const ul = document.getElementById('hoursList');
+  SITE.hours.forEach(([dia, horas]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('span'); a.textContent = dia;
+    const b = document.createElement('span'); b.textContent = horas;
+    li.append(a, b); ul.appendChild(li);
+  });
+  document.getElementById('hoursBlock').classList.remove('hidden');
+}
+
+/* ====== CONFIGURACIÓN DE FIREBASE ====== */
 firebase.initializeApp({
   apiKey: "AIzaSyCCJ8p6iLUahYV6f4DwQUFjY01UrXFZWk4",
   authDomain: "ohg-burger-db.firebaseapp.com",
@@ -114,11 +263,11 @@ const auth = firebase.auth(), db = firebase.firestore(), storage = firebase.stor
 const $ = (id) => document.getElementById(id);
 let admin = false, editing = null, lastSnap = null;
 
-/* ---------- Galería ---------- */
+/* ---------- Menú ---------- */
 function render(snap) {
   const grid = $('grid');
   grid.textContent = '';
-  if (snap.empty) { grid.innerHTML = '<p class="msg">No hay platillos todavía.</p>'; return; }
+  if (snap.empty) { grid.innerHTML = '<p class="msg">No dishes on the menu yet.</p>'; return; }
   snap.forEach((d) => {
     const p = d.data();
     const item = document.createElement('div');
@@ -165,7 +314,7 @@ function render(snap) {
 
 db.collection('photos').orderBy('createdAt', 'desc').onSnapshot(
   (s) => { lastSnap = s; render(s); },
-  (e) => { console.error(e); $('grid').innerHTML = '<p class="msg">No se pudo cargar el menú. Intenta de nuevo.</p>'; }
+  (e) => { console.error(e); $('grid').innerHTML = '<p class="msg">The menu could not be loaded. Please refresh the page.</p>'; }
 );
 
 async function borrar(id, p) {
@@ -220,7 +369,6 @@ $('loginBtn').onclick = async () => {
 };
 
 /* ---------- Subir / Guardar ---------- */
-// Reduce la foto a máx. 1200 px para que cargue rápido
 function reducir(file) {
   return new Promise((ok, fail) => {
     const img = new Image();
