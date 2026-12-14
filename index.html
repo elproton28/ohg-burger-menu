@@ -206,6 +206,7 @@ footer { text-align: center; padding: 28px 20px 110px; color: var(--muted); font
     <div id="uploadBox" class="hidden">
       <div class="field"><label for="title">Nombre del platillo</label><input type="text" id="title" placeholder="Ej. Hamburguesa clásica"></div>
       <div class="field"><label for="price">Precio</label><input type="text" id="price" inputmode="decimal" placeholder="Ej. 12.99"></div>
+      <div class="field"><label for="order">Posición en el menú (opcional)</label><input type="text" id="order" inputmode="numeric" placeholder="1 = al inicio, 99 = al final, vacío = normal"></div>
       <div class="field"><label for="desc">Descripción (opcional)</label><textarea id="desc" placeholder="Ej. Carne de res, queso americano, lechuga, tomate y salsa Oh G"></textarea></div>
       <div class="field"><label for="file" id="fileLabel">Foto</label><input type="file" id="file" accept="image/*"></div>
       <div class="row">
@@ -276,11 +277,14 @@ const $ = (id) => document.getElementById(id);
 let admin = false, editing = null, lastSnap = null;
 
 /* ---------- Menú ---------- */
-function render(snap) {
+function posicion(d) { const n = parseFloat(d.data().order); return isNaN(n) ? 50 : n; }
+function ordenar(docs) { return docs.slice().sort((a, b) => posicion(a) - posicion(b)); }
+
+function render(docs) {
   const grid = $('grid');
   grid.textContent = '';
-  if (snap.empty) { grid.innerHTML = '<p class="msg">No dishes on the menu yet.</p>'; return; }
-  snap.forEach((d) => {
+  if (!docs.length) { grid.innerHTML = '<p class="msg">No dishes on the menu yet.</p>'; return; }
+  docs.forEach((d) => {
     const p = d.data();
     const item = document.createElement('div');
     item.className = 'item';
@@ -325,7 +329,7 @@ function render(snap) {
 }
 
 db.collection('photos').orderBy('createdAt', 'desc').onSnapshot(
-  (s) => { lastSnap = s; render(s); },
+  (s) => { lastSnap = ordenar(s.docs); render(lastSnap); },
   (e) => { console.error(e); $('grid').innerHTML = '<p class="msg">The menu could not be loaded. Please refresh the page.</p>'; }
 );
 
@@ -340,7 +344,7 @@ async function borrar(id, p) {
 /* ---------- Sesión y ventana ---------- */
 function limpiar() {
   editing = null;
-  $('title').value = $('price').value = $('desc').value = $('file').value = '';
+  $('title').value = $('price').value = $('desc').value = $('order').value = $('file').value = '';
   $('modalTitle').textContent = 'Agregar platillo';
   $('uploadBtn').textContent = 'Subir platillo';
   $('fileLabel').textContent = 'Foto';
@@ -352,6 +356,7 @@ function abrirEditar(id, p) {
   $('title').value = p.title || '';
   $('price').value = p.price || '';
   $('desc').value = p.desc || '';
+  $('order').value = (p.order === undefined || p.order === null) ? '' : p.order;
   $('file').value = '';
   $('modalTitle').textContent = 'Editar platillo';
   $('uploadBtn').textContent = 'Guardar cambios';
@@ -405,18 +410,23 @@ async function subirFoto(file) {
 $('uploadBtn').onclick = async () => {
   const title = $('title').value.trim(), price = $('price').value.trim(), desc = $('desc').value.trim();
   const file = $('file').files[0];
+  const ordenTxt = $('order').value.trim();
+  const orden = ordenTxt === '' ? null : Number(ordenTxt);
+  if (orden !== null && isNaN(orden)) { $('err').textContent = 'La posición debe ser un número.'; return; }
   if (!title || (!file && !editing)) { $('err').textContent = 'Escribe el nombre y elige una foto.'; return; }
   const btn = $('uploadBtn'), texto = btn.textContent;
   btn.textContent = 'Guardando...'; btn.disabled = true; $('err').textContent = '';
   try {
     if (editing) {
-      const data = { title, price, desc };
+      const data = { title, price, desc, order: orden === null ? firebase.firestore.FieldValue.delete() : orden };
       if (file) data.img = await subirFoto(file);
       await db.collection('photos').doc(editing.id).update(data);
       if (file) { try { await storage.refFromURL(editing.img).delete(); } catch (_) {} }
     } else {
       const img = await subirFoto(file);
-      await db.collection('photos').add({ title, price, desc, img, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      const nuevo = { title, price, desc, img, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+      if (orden !== null) nuevo.order = orden;
+      await db.collection('photos').add(nuevo);
     }
     showModal(false);
   } catch (e) {
